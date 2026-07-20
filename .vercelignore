@@ -1,0 +1,16 @@
+# Documenti interni e di lavoro — NON devono finire online
+*.md
+Offerta_Caffe_Vintage.docx
+offerta_caffe_vintage.html
+*.docx
+
+# Vecchie versioni / anteprime
+cafe_vintage_final.html
+preview_divisori.html
+
+# Strumenti, archivi, sorgenti pesanti
+_tools/
+*.zip
+*.pdf
+images/*.pdf
+.claude/
