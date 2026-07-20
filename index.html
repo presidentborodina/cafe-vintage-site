@@ -2,6 +2,14 @@
 <html lang="it">
 <head>
 <script type="text/javascript" src="https://embeds.iubenda.com/widgets/b1a4e7a5-941e-4fdf-afe3-7c8e89f8e0f5.js"></script>
+<!-- Sposta il banner cookie Iubenda in basso invece che in alto -->
+<script>
+(function () {
+  if (window._iub && _iub.csSiteConf && _iub.csSiteConf.banner) {
+    _iub.csSiteConf.banner.position = "float-bottom-center";
+  }
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Caffé Vintage Bistrot · Bar · Milano</title>
@@ -269,7 +277,7 @@ nav.scrolled .hamburger span { background: var(--ink); }
 .hero {
   min-height: 100vh;
   position: relative;
-  padding: 0;
+  padding: 90px 0 0;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -2328,6 +2336,7 @@ section {
   cursor: pointer; padding: 6px;
 }
 .topbar-x:hover { opacity: 1; }
+body.topbar-open { padding-top: var(--topbar-h, 42px); }
 body.topbar-open nav { top: var(--topbar-h, 42px); }
 
 /* ===== Avviso orari estivi nella sezione Orari (Opzione B) ===== */
