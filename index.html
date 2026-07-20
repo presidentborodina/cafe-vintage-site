@@ -2582,11 +2582,15 @@ footer {
   .form-submit-row { grid-column: span 1; }
   section, .colazione, .pranzo, .aperitivo, .sala, .dove, .focaccia-story, .timeline { padding: 80px 32px; }
   nav { padding: 16px 24px; }
-  .nav-links { display: none; }
-  .hamburger { display: flex; }
   .section-header { grid-template-columns: 1fr; gap: 16px; }
   .inclusioni-list { grid-template-columns: 1fr; }
   .menu-block { padding-left: 0; border-left: none; }
+}
+
+/* Nav: menu completo su desktop, hamburger solo sotto i 900px (tablet/telefoni) */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
 }
 
 /* ── PHONE (max 640px) ───────────────────────────── */
