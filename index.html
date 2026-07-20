@@ -2298,6 +2298,89 @@ section {
   font-style: normal;
 }
 
+/* ===== Topbar avviso stagionale (Opzione A) ===== */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 90;
+  background: linear-gradient(90deg, var(--terracotta), var(--terracotta-dark));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 46px;
+  text-align: center;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.topbar-ico { font-size: 15px; flex: none; }
+.topbar-txt strong { font-weight: 700; }
+.topbar-sep { opacity: 0.5; margin: 0 4px; }
+.topbar-x {
+  position: absolute;
+  right: 14px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none;
+  color: #fff; opacity: 0.75;
+  font-size: 15px; line-height: 1;
+  cursor: pointer; padding: 6px;
+}
+.topbar-x:hover { opacity: 1; }
+body.topbar-open nav { top: var(--topbar-h, 42px); }
+
+/* ===== Avviso orari estivi nella sezione Orari (Opzione B) ===== */
+.estate-card {
+  margin-top: 20px;
+  max-width: 430px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--terracotta);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+.estate-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.estate-badge {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+.estate-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 14px;
+}
+.estate-line:last-of-type { border-bottom: none; }
+.estate-when { color: var(--ink); font-weight: 500; }
+.estate-what {
+  font-family: 'Fraunces', serif;
+  color: var(--terracotta);
+  text-align: right;
+}
+.estate-foot {
+  margin-top: 11px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+@media (max-width: 1024px) {
+  .topbar { font-size: 12.5px; padding: 9px 42px; }
+}
+
 .dove-cta {
   margin-top: 4px;
   background: var(--ink);
@@ -2717,6 +2800,13 @@ html body .iubenda-tp-btn[data-tp-icon] {
 </style>
 </head>
 <body>
+
+<!-- ===== Avviso orari estivi (barra) ===== -->
+<div class="topbar" id="topbar" role="status">
+  <span class="topbar-ico">🌿</span>
+  <span class="topbar-txt"><strong>Orari estivi</strong> — dal 20 al 31 luglio chiudiamo alle 15:00<span class="topbar-sep">·</span>chiusi per la pausa estiva dal 1° al 31 agosto</span>
+  <button class="topbar-x" id="topbarX" aria-label="Chiudi avviso">✕</button>
+</div>
 
 <nav id="nav">
   <a href="#" class="brand">
@@ -3254,6 +3344,12 @@ html body .iubenda-tp-btn[data-tp-icon] {
         <div class="orari-note">
           <strong>Venerdì e sabato</strong> restiamo aperti fino alle 22, per chi non ha fretta di andare a casa.
         </div>
+        <div class="estate-card">
+          <div class="estate-head"><span>🌿</span><span class="estate-badge">Avviso · Estate 2026</span></div>
+          <div class="estate-line"><span class="estate-when">20 – 31 luglio</span><span class="estate-what">chiusura alle 15:00</span></div>
+          <div class="estate-line"><span class="estate-when">1 – 31 agosto</span><span class="estate-what">pausa estiva · chiusi</span></div>
+          <div class="estate-foot">Ci rivediamo a settembre, con la focaccia calda di sempre.</div>
+        </div>
       </div>
 
       <div class="dove-block">
@@ -3339,6 +3435,22 @@ window.addEventListener('scroll', () => {
   if (window.scrollY > 40) nav.classList.add('scrolled');
   else nav.classList.remove('scrolled');
 });
+
+// Topbar avviso stagionale: offsetta la nav e gestisce la chiusura
+(function () {
+  var tb = document.getElementById('topbar');
+  if (!tb) return;
+  document.body.classList.add('topbar-open');
+  function setH() { document.documentElement.style.setProperty('--topbar-h', tb.offsetHeight + 'px'); }
+  setH();
+  window.addEventListener('resize', setH);
+  var x = document.getElementById('topbarX');
+  if (x) x.addEventListener('click', function () {
+    tb.style.display = 'none';
+    document.body.classList.remove('topbar-open');
+    document.documentElement.style.setProperty('--topbar-h', '0px');
+  });
+})();
 
 // Hamburger menu
 const hamburger = document.getElementById('hamburger');
