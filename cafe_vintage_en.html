@@ -2,12 +2,37 @@
 <html lang="en">
 <head>
 <script type="text/javascript" src="https://embeds.iubenda.com/widgets/b1a4e7a5-941e-4fdf-afe3-7c8e89f8e0f5.js"></script>
-<!-- Move the Iubenda cookie banner to the bottom instead of the top -->
+<!-- Iubenda cookie banner: bottom position + light, compact theme (forced inline styles; the plan does not allow config customization) -->
 <script>
 (function () {
   if (window._iub && _iub.csSiteConf && _iub.csSiteConf.banner) {
     _iub.csSiteConf.banner.position = "float-bottom-center";
   }
+  function S(el, p, v) { if (el) el.style.setProperty(p, v, "important"); }
+  function style(b) {
+    var c = b.querySelector(".iubenda-cs-content");
+    if (c) {
+      S(c, "background", "#FAF6EC"); S(c, "color", "#2C2420");
+      S(c, "max-width", "640px"); S(c, "margin", "0 auto 14px");
+      S(c, "padding", "14px 18px"); S(c, "border", "1px solid #D4C9B5");
+      S(c, "border-radius", "10px"); S(c, "box-shadow", "0 10px 34px rgba(28,18,14,0.2)");
+      S(c, "font-size", "12.5px"); S(c, "line-height", "1.45");
+    }
+    b.querySelectorAll(".iubenda-custom-content, .iubenda-banner-content, .iubenda-custom-content *").forEach(function (n) { S(n, "color", "#2C2420"); });
+    b.querySelectorAll(".iubenda-cs-btn, button").forEach(function (n) { S(n, "font-size", "12px"); S(n, "padding", "8px 16px"); });
+    var acc = b.querySelector(".iubenda-cs-accept-btn"); S(acc, "background", "#B85042"); S(acc, "color", "#FFFFFF");
+    var rej = b.querySelector(".iubenda-cs-reject-btn"); S(rej, "background", "#2C2420"); S(rej, "color", "#FAF6EC");
+    var cus = b.querySelector(".iubenda-cs-customize-btn"); S(cus, "background", "transparent"); S(cus, "color", "#2C2420"); S(cus, "text-decoration", "underline");
+    S(b.querySelector(".iubenda-cs-close-btn"), "color", "#2C2420");
+    b.querySelectorAll("a").forEach(function (n) { S(n, "color", "#B85042"); });
+  }
+  var tries = 0;
+  var timer = setInterval(function () {
+    var b = document.getElementById("iubenda-cs-banner");
+    if (!b) { if (++tries > 100) clearInterval(timer); return; }
+    clearInterval(timer);
+    style(b);
+  }, 100);
 })();
 </script>
 <meta charset="UTF-8">
