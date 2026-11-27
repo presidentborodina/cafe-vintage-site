@@ -1,0 +1,8 @@
+# Caffè Vintage Bistrot - robots.txt
+# Permette a tutti i motori di ricerca di indicizzare il sito
+
+User-agent: *
+Allow: /
+
+# Posizione della sitemap
+Sitemap: https://caffevintage.it/sitemap.xml
